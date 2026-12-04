@@ -108,9 +108,19 @@ namespace Ys8AP.Threads
             }
         }
 
+        internal static bool IsInBossBattle()
+        {
+            return Contexts.FlagEnumContext.GetBossBattleFlag();
+        }
+        
         public static bool PostRetry()
         {
             return Contexts.FlagEnumContext.GetRetryFlag();
+        }
+
+        public static bool ForceCanEquip()
+        {
+            return Contexts.FlagEnumContext.GetForceCanEquipFlag();
         }
 
         public static bool InSaveMenu()

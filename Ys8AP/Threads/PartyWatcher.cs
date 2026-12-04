@@ -5,6 +5,7 @@ using Serilog;
 using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using Archipelago.Core;
 using System;
+using System.Data;
 
 namespace Ys8AP.Threads
 {
@@ -194,9 +195,12 @@ namespace Ys8AP.Threads
             // this slightly more convluted method is meant to get as close to simultaneous as possible
             if (toKill.Count > 0)
             {
-                Contexts.FlagEnumContext.SetWarpDisabledFlag(true); // Disable warping to prevent death softlock
-                Contexts.FlagEnumContext.SetAutoSaveEnabledFlag(false); // Disable autosave to prevent saving in a softlocked state
-                Contexts.FlagEnumContext.SetSaveDisabledFlag(true); // Disable manual saving as well
+                if (!PlayerState.ForceCanEquip() || !PlayerState.IsInBossBattle())
+                {
+                    Contexts.FlagEnumContext.SetWarpDisabledFlag(true); // Disable warping to prevent death softlock
+                    Contexts.FlagEnumContext.SetAutoSaveEnabledFlag(false); // Disable autosave to prevent saving in a softlocked state
+                    Contexts.FlagEnumContext.SetSaveDisabledFlag(true); // Disable manual saving as well
+                }
 
                 deathFromDeathlink = true;
                 // Set all HP to 0 in memory at the same time

@@ -40,7 +40,11 @@ namespace Ys8AP.GlobalAddresses
         // ============================================================================
         // STATE MANAGEMENT FLAGS - Direct memory reads to avoid caching issues
         // ============================================================================
+        private const ulong BossBattleOffset = 0x002C7264;
         private const ulong RetryFlagOffset = 0x002C72AC;
+        private const ulong ForceCanEquipFlagOffset = 0x002C73B8; // Forces the equip menu to be enabled in situation where it otherwise wouldn't
+                                                                  // usful because the game only does this in situations where most menu options are disabled
+                                                                  // helps with tracking when we don't need to disable stuff for death link.  
         private const ulong SaveMenuFlagOffset = 0x002C705C;
         private const ulong EventStartFlagOffset = 0x002C7268; // Flag is set on game start to allow events to trigger
         private const ulong InTownFlagOffset = 0x002C7074;
@@ -54,7 +58,9 @@ namespace Ys8AP.GlobalAddresses
         private const ulong SaveDisabledOffset = 0x002C7080;
         private const ulong GoalCompletedFlagOffset = 0x002C71B4;
         private const ulong RandomizedEntranceOffset = 0x002CA578;
+        public bool GetBossBattleFlag() => Memory.ReadByte(Contexts.GameContext.FlagEnumAddress + BossBattleOffset) != 0;
         public bool GetRetryFlag() => Memory.ReadByte(Contexts.GameContext.FlagEnumAddress + RetryFlagOffset) != 0;
+        public bool GetForceCanEquipFlag() => Memory.ReadByte(Contexts.GameContext.FlagEnumAddress + ForceCanEquipFlagOffset) != 0;
         public bool GetSaveMenuFlag() => Memory.ReadByte(Contexts.GameContext.FlagEnumAddress + SaveMenuFlagOffset) != 0;
         public bool GetEventStartFlag() => Memory.ReadByte(Contexts.GameContext.FlagEnumAddress + EventStartFlagOffset) != 0;
         public bool GetInTownFlag() => Memory.ReadByte(Contexts.GameContext.FlagEnumAddress + InTownFlagOffset) != 0;
